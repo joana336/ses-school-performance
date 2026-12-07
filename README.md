@@ -1,4 +1,9 @@
 # Socioeconomic Factors and School Performance
+This analysis assesses how socioeconomic background and study habits are associated with students’ final grades. 
+
+We have found that background factors (such as parents’ education and family income) explain about 2.5 to 3 times as much of the differences in grades as controllable factors (like study hours and attendance). 
+
+Even so, no single factor determines an individual student’s final grade.
 
 ## Data source
 - **Dataset:** [Grade prediction based on socioeconomic factors](https://www.kaggle.com/datasets/chaitanyajamble/grade-prediction-based-on-socioeconomic-factors) by Chaitanya Jamble, Kaggle
@@ -6,3 +11,60 @@
 - **Changes:** The raw file is unmodified in `data/raw/`; cleaned versions in `data/processed/` were created by `notebooks/02_cleaning.ipynb`
 
 **Note:** This is a synthetic dataset, so findings illustrate analysis methods rather than real world conclusions.
+
+## Key findings
+
+### Q1: Which factors are most strongly associated with final grades?
+
+To compare factors, we looked at how much the average final grade differs between groups of students. For example, students from the highest-income families averaged 76% compared with 62% for the lowest-income families, a gap of 14 points.
+
+-	**Parents’ education and family income** are the factors most strongly associated with final grade (gaps of about 14 to 15 points).
+-	**Study hours and attendance rate** are the factors with the next strongest association (gaps of about 5 to 6.5 points).
+-	**Gender, age, and school type** show almost no difference in final grades (gaps of under 1 point).
+
+![Factors ranked by difference in average grade](figures/q1_factor_ranking.png)
+
+-	Grades rise steadily with income and parents' education, but the groups overlap a lot, so these factors don't determine an individual student's grade.
+
+![Final grade by family income bracket](figures/q1_income_boxplot.png)
+
+Full analysis: [notebooks/03_eda.ipynb](notebooks/03_eda.ipynb)
+
+### Q2: Do "controllable" factors matter more than background?
+
+To answer this question, we divided the factors into three groups: controllable (e.g. study hours, attendance), partly controllable (e.g. internet access, tutoring) and background (e.g. parents' education, family income). For each group, we used a linear regression, a method that predicts final grades from that group's factors, to measure what share of the differences in final grades the group explains.
+
+-	No:  ‘Controllable’ factors do not matter more. Background factors actually explain about 2.5–3 times as much of the differences in final grades as controllable and partly controllable factors (17.0% vs 6.8% and 5.7%).
+-	Most of the differences in final grades are not explained by any single group of factors. Even the group most strongly associated with final grades explains only about 17% of the differences in grades.
+
+![Final grade differences by group](figures/q2_r_squared_by_group.png)
+
+Full analysis: [notebooks/04_regression.ipynb](notebooks/04_regression.ipynb)
+
+## Method
+-	**Load and check:** Checked the data types, missing values, duplicates, and unusual values.  Planned the analysis and grouped the factors. ([notebook 01](notebooks/01_load_and_check.ipynb))
+
+-	**Cleaning:** Removed duplicates, set implausible study-hours values to missing, and dropped columns that were not needed. ([notebook 02](notebooks/02_cleaning.ipynb))
+
+-	**Exploration:** Correlations for numeric factors, average grades per group for categorical factors, and a ranking of all factors by grade gap. ([notebook 03](notebooks/03_eda.ipynb))
+
+-	**Regression:** Linear regression to predict final grades from each group’s factors and compare the results between groups. We also checked the comparison was fair by using the same students for every group and comparing adjusted R-squared, which accounts for the number of factors. ([notebook 04](notebooks/04_regression.ipynb))
+
+## Limitations 
+-	**Synthetic data:** The findings illustrate the method, not real schools.
+
+-	**Association, not causation:** The analysis shows which factors go together with higher grades, but not whether they cause them.
+
+-	**Grouping:** The factor grouping is a judgement call. A different grouping could shift the Q2 results.
+
+-	**Few controllable factors:** Only 3 controllable factors were measured, so that group may be under-represented.
+
+-	**Most of the variation is unexplained:** Even the strongest group of factors explains only about 17% of the differences in final grades, so most of what affects grades isn't captured in this dataset.
+
+## Next steps
+
+If I were to extend this project, I would like to:
+
+- **Repeat the analysis on real data**, to check whether the patterns hold outside a synthetic dataset.
+
+- **Include more controllable factors** (e.g. homework completion, sleep or screen time), to test whether students' behaviour matters more than this data suggests.
