@@ -68,3 +68,9 @@ If I were to extend this project, I would like to:
 - **Repeat the analysis on real data**, to check whether the patterns hold outside a synthetic dataset.
 
 - **Include more controllable factors** (e.g. homework completion, sleep or screen time), to test whether students' behaviour matters more than this data suggests.
+
+## How to run
+
+1. Download or clone this repository.
+2. Install the required libraries: `pip install -r requirements.txt`
+3. Open the notebooks in the `notebooks` folder in order (01 to 04), using Jupyter or VS Code, and run all cells. Notebooks 03 and 04 can also be run on their own, using the cleaned data included in `data/processed/`.
