@@ -16,7 +16,7 @@ Even so, no single factor determines an individual student's final grade.
 
 ### Q1: Which factors are most strongly associated with final grades?
 
-To compare factors, students are split into groups for each factor (for example, income brackets from Low to High), and the average final grade of each group is calculated. The **gap** is the difference between the highest- and lowest-scoring groups: if one group averages 70% and another 60%, the gap is 10 points. Comparing these gaps across all factors shows that:
+To compare factors, students are split into groups for each factor (for example, income brackets from Low to High), and the average final grade of each group is calculated. The **gap** is the difference between the highest and lowest scoring groups: if one group averages 70% and another 60%, the gap is 10 points. Comparing these gaps across all factors shows that:
 
 -	**Parents' education and family income** are most strongly associated with final grade (gaps of about 14 to 15 points).
 -	**Study hours and attendance** have the next strongest association (gaps of about 5 to 6.5 points).
