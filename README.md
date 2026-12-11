@@ -59,6 +59,8 @@ Full analysis: [notebooks/04_regression.ipynb](notebooks/04_regression.ipynb)
 
 -	**Few controllable factors:** Only 3 factors from the controllable group were measured, so this group may be under-represented.
 
+- **Overlapping factors:** Internet access, computer access and extra tutoring are all more common in higher-income families (for example, internet access rises from 35% in the Low income bracket to 72% in the High bracket). Part of their association with final grades may reflect income, and this analysis does not separate the effect of these factors from the effect of income.
+
 -	**Most of the variation is unexplained:** Even the strongest group of factors explains only about 17% of the differences in final grades, so most of what affects grades isn't captured in this dataset.
 
 ## Next steps
