@@ -8,7 +8,7 @@ Even so, no single factor determines an individual student's final grade.
 ## Data source
 - **Dataset:** [Grade prediction based on socioeconomic factors](https://www.kaggle.com/datasets/chaitanyajamble/grade-prediction-based-on-socioeconomic-factors) by Chaitanya Jamble, Kaggle
 - **Licence:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (Creative Commons Attribution 4.0 International)
-- **Changes:** The raw file is unmodified in `data/raw/`; cleaned versions in `data/processed/` were created by `notebooks/02_cleaning.ipynb`
+- **Changes:** The raw file in `data/raw/` is unmodified. The cleaned version, created by `notebooks/02_cleaning.ipynb`, is saved in `data/processed/`.
 
 **Note:** This is a synthetic dataset, so findings illustrate analysis methods rather than real-world conclusions.
 
@@ -20,7 +20,7 @@ To compare factors, students are split into groups for each factor (for example,
 
 -	**Parents' education and family income** are most strongly associated with final grade (gaps of about 14 to 15 points).
 -	**Study hours and attendance** have the next strongest association (gaps of about 5 to 6.5 points).
--	**Gender, age, and school type** show almost no difference in final grades (gaps of under 1 point).
+-	**Gender, age and school type** show almost no difference in final grades (gaps of under 1 point).
 
 ![Factors ranked by difference in average grade](figures/q1_factor_ranking.png)
 
@@ -42,7 +42,7 @@ To answer this question, the factors were divided into three groups: controllabl
 Full analysis: [notebooks/04_regression.ipynb](notebooks/04_regression.ipynb)
 
 ## Method
--	**Load and check:** Checked the data types, missing values, duplicates, and unusual values. Planned the analysis and grouped the factors. ([notebook 01](notebooks/01_load_and_check.ipynb))
+-	**Load and check:** Checked the data types, missing values, duplicates and unusual values. Planned the analysis and grouped the factors. ([notebook 01](notebooks/01_load_and_check.ipynb))
 
 -	**Cleaning:** Removed duplicates, set implausible study-hours values to missing, and dropped columns that were not needed. ([notebook 02](notebooks/02_cleaning.ipynb))
 
@@ -57,8 +57,7 @@ Full analysis: [notebooks/04_regression.ipynb](notebooks/04_regression.ipynb)
 
 -	**Grouping:** The factor grouping is a judgement call. A different grouping could shift the Q2 results.
 
--	**Few controllable factors:** Only 3 factors from the controllable group were measured, so this group may be under-represented.
-
+-	**Few controllable factors:** Only 3 controllable factors were measured, compared with twelve background factors, so the Controllable group's lower result may partly reflect having fewer factors rather than less importance.
 - **Overlapping factors:** Internet access, computer access and extra tutoring are all more common in higher-income families (for example, internet access rises from 35% in the Low income bracket to 72% in the High bracket). Part of their association with final grades may reflect income, and this analysis does not separate the effect of these factors from the effect of income.
 
 -	**Most of the variation is unexplained:** Even the strongest group of factors explains only about 17% of the differences in final grades, so most of what affects grades isn't captured in this dataset.
